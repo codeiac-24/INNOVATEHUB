@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INNOVATEHUB | Complete Startup Incubation Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a2a 0%, #1a1a3a 50%, #2a1a4a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(10, 10, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a855f7, #ec4899, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .nav-links button:hover {
+            background: rgba(139, 92, 246, 0.2);
+            color: #a855f7;
+        }
+
+        .auth-section {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-logout {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+            color: #ef4444;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(139, 92, 246, 0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+        }
+
+        .role-badge {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 1rem;
+            background: rgba(139, 92, 246, 0.3);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: calc(100vh - 150px);
+        }
+
+        /* Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: #8b5cf6;
+            box-shadow: 0 20px 40px -20px #8b5cf6;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            border: none;
+            color: white;
+            padding: 0.75rem 1.8rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .mentor-grid, .event-grid, .startup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a3a, #2a1a4a);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 0.75rem;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #8b5cf6;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #8b5cf6;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 2rem;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-approved { background: rgba(34, 197, 94, 0.3); color: #4ade80; }
+        .status-pending { background: rgba(245, 158, 11, 0.3); color: #fbbf24; }
+        
+        .mentor-detail {
+            margin: 0.5rem 0;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .event-detail {
+            margin: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .event-icon {
+            width: 28px;
+            color: #a855f7;
+        }
+        
+        .mentor-icon {
+            width: 24px;
+            color: #a855f7;
+        }
+        
+        .host-badge {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            padding: 0.2rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8b5cf6, #ec4899);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .registration-card {
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.2);
+            padding: 0.2rem 0.6rem;
+            border-radius: 1rem;
+            font-size: 0.7rem;
+            margin: 0.2rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(139, 92, 246, 0.2);
+            margin-top: 3rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; }
+            .nav-links { justify-content: center; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .mentor-grid, .event-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo" onclick="showPage('home')">🚀 INNOVATEHUB</div>
+        <div class="nav-links" id="navLinks">
+            <button onclick="showPage('home')">Home</button>
+            <button onclick="showPage('dashboard')">Dashboard</button>
+            <button onclick="showPage('submitIdea')">Submit Idea</button>
+            <button onclick="showPage('mentors')">Mentors</button>
+            <button onclick="showPage('events')">Events</button>
+            <button onclick="showPage('startups')">Startups</button>
+            <button onclick="showPage('leaderboard')">Leaderboard</button>
+            <button onclick="showPage('resources')">Resources</button>
+        </div>
+        <div class="auth-section" id="authSection">
+            <button class="btn-login" onclick="showLoginModal()">Login / Sign Up</button>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main class="main-content" id="mainContent"></main>
+
+<footer>
+    <p>© 2024 INNOVATEHUB | Empowering the next generation of innovators | <i class="fas fa-heart" style="color: #ec4899;"></i> Building unicorns since 2024</p>
+</footer>
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <h2 style="margin-bottom: 1.5rem; text-align: center;">Welcome to INNOVATEHUB</h2>
+        <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+            <button onclick="showLoginForm()" id="loginTab" class="btn-primary" style="flex:1">Login</button>
+            <button onclick="showRegisterForm()" id="registerTab" class="btn-secondary" style="flex:1">Sign Up</button>
+        </div>
+        
+        <div id="loginForm">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password">
+            </div>
+            <button class="btn-primary" style="width:100%" onclick="handleLogin()">Login</button>
+            <p style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: #94a3b8;">
+                Demo: student@example.com / student123<br>
+                mentor@example.com / mentor123
+            </p>
+        </div>
+        
+        <div id="registerForm" style="display:none">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="regName" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="regEmail" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="regPassword" placeholder="Create a password">
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="regPhone" placeholder="Enter your phone number">
+            </div>
+            <div class="form-group">
+                <label>I am a:</label>
+                <select id="regRole">
+                    <option value="student">Student / Innovator</option>
+                    <option value="mentor">Mentor / Expert</option>
+                    <option value="founder">Startup Founder</option>
+                </select>
+            </div>
+            <button class="btn-primary" style="width:100%" onclick="handleRegister()">Create Account</button>
+        </div>
+        
+        <button onclick="closeModal()" style="margin-top: 1rem; width:100%; background:transparent; border:1px solid #ef4444; color:#ef4444; padding:0.75rem; border-radius:1rem; cursor:pointer">Close</button>
+    </div>
+</div>
+
+<script>
+    // ========== MOCK DATABASE WITH DETAILED INFORMATION ==========
+    let users = [
+        { id: 1, name: "Alex Johnson", email: "student@example.com", password: "student123", role: "student", phone: "+91 9876543210", joined: "Jan 2024", bio: "Passionate about AI and sustainability" },
+        { id: 2, name: "Dr. Sarah Chen", email: "mentor@example.com", password: "mentor123", role: "mentor", phone: "+1 415-555-0123", joined: "Mar 2024" }
+    ];
+
+    let ideas = [
+        { id: 1, title: "NeuralLoom AI", problem: "AI bias in fashion industry", solution: "Ethical AI design platform", domain: "AI", score: 92, status: "approved", mentor: "Dr. Sarah Chen", userId: 1, createdAt: "2024-03-15", stage: "Prototype" }
+    ];
+
+    // Event Registrations Storage
+    let eventRegistrations = [];
+    
+    // Mentor Requests Storage
+    let mentorRequests = [];
+
+    // Enhanced Mentors with COMPLETE detailed information
+    let mentors = [
+        { 
+            id: 1, 
+            name: "Dr. Sarah Chen", 
+            title: "AI Research Lead & Startup Mentor",
+            location: "San Francisco, CA, USA",
+            degree: "Ph.D. in Artificial Intelligence, Stanford University",
+            domain: "AI & Machine Learning",
+            expertise: "Deep Learning, Computer Vision, Natural Language Processing, Generative AI",
+            skills: ["PyTorch", "TensorFlow", "Computer Vision", "LLMs", "AI Ethics"],
+            experience: "12+ years in AI research and development",
+            company: "Google AI (Former Research Lead)",
+            currentRole: "AI Advisor & Mentor",
+            bio: "Led AI research at Google for 5 years, published 30+ papers in top AI conferences (NeurIPS, ICML, CVPR). Mentored 50+ startups to success, with 15 achieving unicorn status. Passionate about ethical AI and helping founders build responsible AI products.",
+            achievements: ["30+ Research Papers", "5 Patents in AI", "Mentored 50+ Startups", "Keynote Speaker at 20+ Conferences"],
+            rating: 4.9, 
+            sessions: 127,
+            availability: "Available",
+            email: "sarah.chen@innovatehub.com",
+            linkedin: "linkedin.com/in/sarahchen",
+            website: "sarahchen.ai",
+            image: "👩‍🔬",
+            hourlyRate: "Free for INNOVATEHUB members",
+            languages: ["English", "Mandarin"]
+        },
+        { 
+            id: 2, 
+            name: "Dr. James Wilson", 
+            title: "HealthTech Innovator & Medical Director",
+            location: "Boston, MA, USA",
+            degree: "MD, Ph.D. in Biomedical Engineering, Harvard Medical School",
+            domain: "HealthTech & Biotechnology",
+            expertise: "Medical Imaging, Digital Health, Clinical Trials, FDA Approvals",
+            skills: ["Medical AI", "Clinical Research", "Regulatory Affairs", "Biotech Strategy"],
+            experience: "15+ years in healthcare innovation",
+            company: "Stanford Medical (Professor)",
+            currentRole: "Chief Medical Advisor",
+            bio: "Healthcare innovation expert with 3 successful exits. Founded 2 healthtech startups acquired by major hospitals. Specializes in helping founders navigate FDA approvals and clinical trials.",
+            achievements: ["3 Successful Exits", "20+ Clinical Trials", "FDA Advisory Board Member", "Harvard Innovation Fellow"],
+            rating: 4.8, 
+            sessions: 89,
+            availability: "Limited (2 spots/month)",
+            email: "james.wilson@innovatehub.com",
+            linkedin: "linkedin.com/in/jameswilson",
+            image: "👨‍⚕️",
+            hourlyRate: "Pro bono for impactful projects",
+            languages: ["English", "Spanish"]
+        },
+        { 
+            id: 3, 
+            name: "Priya Kapoor", 
+            title: "Fintech Strategist & Investment Advisor",
+            location: "Mumbai, India",
+            degree: "MBA, Harvard Business School | B.Tech, IIT Bombay",
+            domain: "Fintech & Digital Banking",
+            expertise: "Blockchain, Digital Payments, Investment Strategy, Fundraising",
+            skills: ["Blockchain", "Digital Banking", "Venture Capital", "Fintech Regulation"],
+            experience: "10+ years in fintech and investment banking",
+            company: "PayPal (Director of Product)",
+            currentRole: "Fintech Advisor & Angel Investor",
+            bio: "Fintech strategist who helped 20+ startups raise $100M+. Previously led product at PayPal India. Specializes in helping founders navigate regulatory compliance and investor relations.",
+            achievements: ["Raised $100M+ for Startups", "Exited 2 Fintech Startups", "Forbes 30 Under 30", "Guest Lecturer at Harvard"],
+            rating: 4.9, 
+            sessions: 94,
+            availability: "Available",
+            email: "priya.kapoor@innovatehub.com",
+            linkedin: "linkedin.com/in/priyakapoor",
+            website: "priyakapoor.com",
+            image: "👩‍💼",
+            hourlyRate: "Free for early-stage startups",
+            languages: ["English", "Hindi", "Tamil"]
+        },
+        { 
+            id: 4, 
+            name: "Marcus Rodriguez", 
+            title: "EdTech Pioneer & Learning Scientist",
+            location: "Austin, TX, USA",
+            degree: "M.S. in Education Technology, MIT | B.A. Economics",
+            domain: "EdTech & Learning Science",
+            expertise: "Adaptive Learning, LMS Platforms, EdTech Strategy, Product Growth",
+            skills: ["Learning Analytics", "Product Strategy", "User Growth", "Educational Psychology"],
+            experience: "8+ years in educational technology",
+            company: "Coursera (Former VP of Product)",
+            currentRole: "EdTech Consultant & Mentor",
+            bio: "EdTech specialist who scaled Coursera's enterprise business to $100M ARR. Passionate about making quality education accessible globally. Helps founders build products that truly impact learning outcomes.",
+            achievements: ["Scaled to $100M ARR", "Launched in 50+ Countries", "2M+ Learners Impacted", "EdTechX Award Winner"],
+            rating: 4.7, 
+            sessions: 56,
+            availability: "Available",
+            email: "marcus.rodriguez@innovatehub.com",
+            linkedin: "linkedin.com/in/marcusrodriguez",
+            image: "👨‍🏫",
+            hourlyRate: "Free",
+            languages: ["English", "Spanish", "Portuguese"]
+        },
+        { 
+            id: 5, 
+            name: "Alex Rivera", 
+            title: "SaaS Growth Expert & Cloud Architect",
+            location: "London, UK",
+            degree: "M.S. in Computer Science, Oxford University",
+            domain: "SaaS & Cloud Computing",
+            expertise: "B2B SaaS, Cloud Architecture, Go-to-Market Strategy, Enterprise Sales",
+            skills: ["AWS/Azure/GCP", "B2B Sales", "Product-Led Growth", "SaaS Metrics"],
+            experience: "14+ years in enterprise software",
+            company: "Salesforce (Senior Director)",
+            currentRole: "SaaS Advisor & Angel Investor",
+            bio: "SaaS growth expert who scaled multiple startups to $50M+ ARR. Helped 30+ B2B startups achieve product-market fit. Specializes in helping founders build scalable sales engines.",
+            achievements: ["3 IPOs as Early Employee", "Scaled to $50M ARR", "50+ Successful Exits", "Published Author on SaaS Growth"],
+            rating: 5.0, 
+            sessions: 203,
+            availability: "Busy (Waitlist)",
+            email: "alex.rivera@innovatehub.com",
+            linkedin: "linkedin.com/in/alexrivera",
+            website: "alexrivera.com",
+            image: "👨‍💻",
+            hourlyRate: "$200/hour (Discounted for INNOVATEHUB)",
+            languages: ["English", "French"]
+        },
+        { 
+            id: 6, 
+            name: "Dr. Anjali Mehta", 
+            title: "Climate Tech Leader & Sustainability Expert",
+            location: "Bangalore, India",
+            degree: "Ph.D. in Climate Science, IIT Delhi | Postdoc, Cambridge University",
+            domain: "CleanTech & Sustainability",
+            expertise: "Renewable Energy, Carbon Capture, ESG Strategy, Green Technology",
+            skills: ["Sustainability Strategy", "Carbon Markets", "Green Tech", "ESG Reporting"],
+            experience: "11+ years in climate technology",
+            company: "Tata Cleantech Capital",
+            currentRole: "Climate Tech Advisor",
+            bio: "Climate tech expert helping green startups secure funding and scale sustainable solutions globally. Former advisor to UN Climate Change Conference. Passionate about building a sustainable future.",
+            achievements: ["Advised 30+ Green Startups", "$200M+ in Climate Funding", "UN Climate Advisor", "TEDx Speaker"],
+            rating: 4.9, 
+            sessions: 72,
+            availability: "Available",
+            email: "anjali.mehta@innovatehub.com",
+            linkedin: "linkedin.com/in/anjali-mehta",
+            image: "👩‍🔬",
+            hourlyRate: "Pro bono for climate startups",
+            languages: ["English", "Hindi", "German"]
+        }
+    ];
+
+    // Enhanced Events
+    let events = [
+        { 
+            id: 1, 
+            title: "Startup Pitch Day 2025", 
+            date: "May 20, 2025", 
+            time: "10:00 AM - 5:00 PM IST",
+            venue: "Bangalore International Centre, Bangalore, India",
+            host: "Sequoia Capital & INNOVATEHUB",
+            domain: "All Domains",
+            description: "Present your startup to 20+ top investors including Sequoia, Accel, and Y Combinator. Top 3 startups get instant funding commitments!",
+            agenda: "09:30 Registration | 10:00 Keynote | 11:00 Pitches | 15:00 Networking | 16:30 Winners Announced",
+            prize: "$50,000 funding + Mentorship + AWS Credits",
+            registered: 45, 
+            max: 100,
+            speakers: ["Dr. Sarah Chen", "Sequoia Partner", "Accel Partner"],
+            image: "🎤"
+        },
+        { 
+            id: 2, 
+            title: "AI & Blockchain Hackathon", 
+            date: "June 10-12, 2025", 
+            time: "48 Hours",
+            venue: "IIT Bombay, Mumbai, India & Virtual",
+            host: "Microsoft for Startups & Polygon",
+            domain: "AI, Blockchain, Web3",
+            description: "Build innovative solutions combining AI and blockchain technologies. Get mentorship from Microsoft engineers and Polygon developers.",
+            agenda: "Day 1: Ideation | Day 2: Building | Day 3: Final Pitches",
+            prize: "$25,000 + Azure Credits + Polygon Grants",
+            registered: 89, 
+            max: 150,
+            speakers: ["Alex Rivera", "Microsoft AI Team", "Polygon Foundation"],
+            image: "💻"
+        },
+        { 
+            id: 3, 
+            title: "Mentorship Connect 2025", 
+            date: "April 15, 2025", 
+            time: "3:00 PM - 7:00 PM IST",
+            venue: "Online (Zoom)",
+            host: "INNOVATEHUB Mentorship Program",
+            domain: "All Domains",
+            description: "One-on-one speed mentoring sessions with top industry experts. Get personalized feedback on your startup idea!",
+            agenda: "15:00 Opening | 15:30 Speed Mentoring | 18:00 Networking",
+            prize: "3 months mentorship",
+            registered: 67, 
+            max: 80,
+            speakers: ["All INNOVATEHUB Mentors"],
+            image: "🤝"
+        },
+        { 
+            id: 4, 
+            title: "HealthTech Summit 2025", 
+            date: "July 5, 2025", 
+            time: "9:00 AM - 6:00 PM IST",
+            venue: "Apollo Hospitals, Hyderabad, India",
+            host: "Apollo Hospitals & HealthQuad",
+            domain: "HealthTech, BioTech",
+            description: "India's largest HealthTech conference. Connect with hospital chains, investors, and healthcare innovators.",
+            agenda: "09:00 Keynote | 10:30 Panel | 13:00 Expo | 15:00 Investor Meet",
+            prize: "$100,000 pilot grants",
+            registered: 112, 
+            max: 200,
+            speakers: ["Dr. James Wilson", "Apollo Chairman", "HealthQuad Partners"],
+            image: "🏥"
+        }
+    ];
+
+    // Resources Library
+    let resources = [
+        { id: 1, title: "Pitch Deck Template", type: "Template", category: "Fundraising", downloads: 1234, icon: "📊", description: "Proven pitch deck template used by unicorn startups" },
+        { id: 2, title: "Business Model Canvas Guide", type: "Guide", category: "Strategy", downloads: 892, icon: "📝", description: "Step-by-step guide to validate your business model" },
+        { id: 3, title: "Startup Financial Model", type: "Spreadsheet", category: "Finance", downloads: 654, icon: "💰", description: "Excel template for startup financial projections" },
+        { id: 4, title: "Investor Pitch Guide", type: "eBook", category: "Fundraising", downloads: 2103, icon: "📚", description: "How to pitch to VCs and angel investors" },
+        { id: 5, title: "MVP Development Checklist", type: "Checklist", category: "Product", downloads: 1567, icon: "✅", description: "Everything you need to build your first MVP" }
+    ];
+
+    let startups = [
+        { id: 1, name: "NeuralLoom AI", founder: "Alex Johnson", domain: "AI", funding: "$500K", stage: "Prototype", score: 92, description: "Ethical AI platform eliminating bias in fashion design and manufacturing" },
+        { id: 2, name: "MedScan Pro", founder: "Emma Watson", domain: "Health", funding: "$1.2M", stage: "MVP", score: 88, description: "AI-powered medical imaging for early disease detection" },
+        { id: 3, name: "EduSmart", founder: "Michael Rodriguez", domain: "Edu", funding: "$250K", stage: "Idea", score: 85, description: "Adaptive learning platform personalizing education for every student" },
+        { id: 4, name: "FinGuard AI", founder: "Rajesh Kumar", domain: "Fintech", funding: "$2M", stage: "Growth", score: 94, description: "Real-time fraud detection using machine learning" },
+        { id: 5, name: "GreenEnergy AI", founder: "Priya Sharma", domain: "CleanTech", funding: "$750K", stage: "MVP", score: 90, description: "AI optimization for renewable energy grids" }
+    ];
+
+    let currentUser = null;
+
+    // Create stars
+    function createStars() {
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 200; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.animationDuration = Math.random() * 2 + 1 + 's';
+            starsContainer.appendChild(star);
+        }
+    }
+
+    function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    function showLoginModal() { document.getElementById('loginModal').style.display = 'flex'; }
+    function closeModal() { document.getElementById('loginModal').style.display = 'none'; }
+
+    function showLoginForm() {
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('registerForm').style.display = 'none';
+        document.getElementById('loginTab').className = 'btn-primary';
+        document.getElementById('registerTab').className = 'btn-secondary';
+    }
+
+    function showRegisterForm() {
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('registerForm').style.display = 'block';
+        document.getElementById('loginTab').className = 'btn-secondary';
+        document.getElementById('registerTab').className = 'btn-primary';
+    }
+
+    function handleLogin() {
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        const user = users.find(u => u.email === email && u.password === password);
+        
+        if (user) {
+            currentUser = user;
+            closeModal();
+            updateAuthUI();
+            showToast(`Welcome back, ${user.name}! 🎉`);
+            showPage('dashboard');
+        } else {
+            showToast('Invalid credentials! Try: student@example.com / student123', 'error');
+        }
+    }
+
+    function handleRegister() {
+        const name = document.getElementById('regName').value;
+        const email = document.getElementById('regEmail').value;
+        const password = document.getElementById('regPassword').value;
+        const phone = document.getElementById('regPhone').value;
+        const role = document.getElementById('regRole').value;
+        
+        if (!name || !email || !password) {
+            showToast('Please fill all fields!', 'error');
+            return;
+        }
+        
+        if (users.find(u => u.email === email)) {
+            showToast('Email already exists!', 'error');
+            return;
+        }
+        
+        const newUser = { id: users.length + 1, name, email, password, role, phone, joined: new Date().toLocaleDateString() };
+        users.push(newUser);
+        currentUser = newUser;
+        closeModal();
+        updateAuthUI();
+        showToast(`Welcome to INNOVATEHUB, ${name}! 🎉`, 'success');
+        showPage('dashboard');
+    }
+
+    function logout() {
+        currentUser = null;
+        updateAuthUI();
+        showToast('Logged out successfully');
+        showPage('home');
+    }
+
+    function updateAuthUI() {
+        const authSection = document.getElementById('authSection');
+        if (currentUser) {
+            authSection.innerHTML = `
+                <div class="user-badge">
+                    <span>👤 ${currentUser.name}</span>
+                    <span class="role-badge">${currentUser.role}</span>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            `;
+        } else {
+            authSection.innerHTML = `<button class="btn-login" onclick="showLoginModal()">Login / Sign Up</button>`;
+        }
+    }
+
+    // Show Mentor Request Form
+    function showMentorRequestForm(mentor) {
+        if (!currentUser) {
+            showToast('Please login first to request a mentor!', 'error');
+            showLoginModal();
+            return;
+        }
+        
+        const modal = document.createElement('div');
+        modal.className = 'modal';
+        modal.style.display = 'flex';
+        modal.innerHTML = `
+            <div class="modal-content">
+                <h2 style="margin-bottom: 1rem;">Request Mentorship</h2>
+                <p style="color: #94a3b8; margin-bottom: 1rem;">Requesting: <strong>${mentor.name}</strong> (${mentor.domain})</p>
+                <form onsubmit="event.preventDefault(); submitMentorRequest(${mentor.id}, '${mentor.name}')">
+                    <div class="form-group">
+                        <label>Your Full Name</label>
+                        <input type="text" id="mentorReqName" value="${currentUser.name}" readonly style="background: rgba(139,92,246,0.2);">
+                    </div>
+                    <div class="form-group">
+                        <label>Your Email</label>
+                        <input type="email" id="mentorReqEmail" value="${currentUser.email}" readonly style="background: rgba(139,92,246,0.2);">
+                    </div>
+                    <div class="form-group">
+                        <label>Your Phone Number</label>
+                        <input type="tel" id="mentorReqPhone" value="${currentUser.phone || ''}" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Startup/Idea Name</label>
+                        <input type="text" id="mentorReqStartup" placeholder="What startup are you working on?">
+                    </div>
+                    <div class="form-group">
+                        <label>What specific guidance do you need?</label>
+                        <textarea id="mentorReqMessage" rows="4" placeholder="Tell the mentor about your project and what guidance you're seeking..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width:100%">Send Request →</button>
+                </form>
+                <button onclick="this.parentElement.parentElement.remove()" style="margin-top: 1rem; width:100%; background:transparent; border:1px solid #ef4444; color:#ef4444; padding:0.75rem; border-radius:1rem; cursor:pointer">Cancel</button>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+
+    function submitMentorRequest(mentorId, mentorName) {
+        const phone = document.getElementById('mentorReqPhone').value;
+        const startup = document.getElementById('mentorReqStartup').value;
+        const message = document.getElementById('mentorReqMessage').value;
+        
+        if (!phone) {
+            showToast('Please enter your phone number!', 'error');
+            return;
+        }
+        
+        const request = {
+            id: mentorRequests.length + 1,
+            mentorId: mentorId,
+            mentorName: mentorName,
+            userId: currentUser.id,
+            userName: currentUser.name,
+            userEmail: currentUser.email,
+            userPhone: phone,
+            startupName: startup,
+            message: message,
+            status: 'pending',
+            requestedAt: new Date().toLocaleString()
+        };
+        
+        mentorRequests.push(request);
+        
+        const modal = document.querySelector('.modal');
+        if (modal) modal.remove();
+        
+        showToast(`✅ Mentorship request sent to ${mentorName}! They will contact you within 24-48 hours.`, 'success');
+    }
+
+    // Show Event Registration Form
+    function showEventRegistrationForm(event) {
+        if (!currentUser) {
+            showToast('Please login first to register for events!', 'error');
+            showLoginModal();
+            return;
+        }
+        
+        if (eventRegistrations.some(r => r.eventId === event.id && r.userId === currentUser.id)) {
+            showToast('You are already registered for this event!', 'error');
+            return;
+        }
+        
+        const modal = document.createElement('div');
+        modal.className = 'modal';
+        modal.style.display = 'flex';
+        modal.innerHTML = `
+            <div class="modal-content">
+                <h2 style="margin-bottom: 1rem;">Register for Event</h2>
+                <p style="color: #94a3b8; margin-bottom: 1rem;">Event: <strong>${event.title}</strong></p>
+                <p style="color: #94a3b8; margin-bottom: 1rem;">Date: ${event.date} | Venue: ${event.venue}</p>
+                <form onsubmit="event.preventDefault(); submitEventRegistration(${event.id}, '${event.title}')">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="eventRegName" value="${currentUser.name}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="eventRegEmail" value="${currentUser.email}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="eventRegPhone" value="${currentUser.phone || ''}" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Organization/Startup Name</label>
+                        <input type="text" id="eventRegOrg" placeholder="Your organization or startup name">
+                    </div>
+                    <button type="submit" class="btn-primary" style="width:100%">Register Now →</button>
+                </form>
+                <button onclick="this.parentElement.parentElement.remove()" style="margin-top: 1rem; width:100%; background:transparent; border:1px solid #ef4444; color:#ef4444; padding:0.75rem; border-radius:1rem; cursor:pointer">Cancel</button>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+
+    function submitEventRegistration(eventId, eventTitle) {
+        const name = document.getElementById('eventRegName').value;
+        const email = document.getElementById('eventRegEmail').value;
+        const phone = document.getElementById('eventRegPhone').value;
+        const organization = document.getElementById('eventRegOrg').value;
+        
+        if (!name || !email || !phone) {
+            showToast('Please fill all required fields!', 'error');
+            return;
+        }
+        
+        const registration = {
+            id: eventRegistrations.length + 1,
+            eventId: eventId,
+            eventTitle: eventTitle,
+            userId: currentUser.id,
+            name: name,
+            email: email,
+            phone: phone,
+            organization: organization,
+            registeredAt: new Date().toLocaleString(),
+            status: 'confirmed'
+        };
+        
+        eventRegistrations.push(registration);
+        
+        const eventObj = events.find(e => e.id === eventId);
+        if (eventObj) {
+            eventObj.registered++;
+        }
+        
+        const modal = document.querySelector('.modal');
+        if (modal) modal.remove();
+        
+        showToast(`✅ Successfully registered for ${eventTitle}!`, 'success');
+        showPage('events');
+    }
+
+    function submitIdea() {
+        if (!currentUser) { showToast('Please login first!', 'error'); showLoginModal(); return; }
+        
+        const title = document.getElementById('ideaTitle').value;
+        const problem = document.getElementById('ideaProblem').value;
+        const solution = document.getElementById('ideaSolution').value;
+        const domain = document.getElementById('ideaDomain').value;
+        
+        if (!title || !problem || !solution) { showToast('Please fill all fields!', 'error'); return; }
+        
+        let score = 50 + Math.min(problem.length / 3, 25) + Math.min(solution.length / 3, 25);
+        score = Math.min(Math.floor(score), 98);
+        
+        ideas.push({
+            id: ideas.length + 1, title, problem, solution, domain,
+            score, status: 'pending', mentor: null, userId: currentUser.id,
+            createdAt: new Date().toLocaleDateString(), stage: 'Idea'
+        });
+        
+        showToast(`✅ Idea submitted! AI Innovation Score: ${score}%`, 'success');
+        showPage('dashboard');
+    }
+
+    function downloadResource(resource) {
+        showToast(`📥 Downloading ${resource.title}... This is a demo download.`, 'success');
+    }
+
+    function showPage(page) {
+        const main = document.getElementById('mainContent');
+        
+        if (page === 'home') {
+            main.innerHTML = `
+                <div class="fade-in">
+                    <div style="text-align: center; padding: 3rem 1rem;">
+                        <h1 style="font-size: 3rem; margin-bottom: 1rem;">Transform Ideas into<br>Successful Startups 🚀</h1>
+                        <p style="font-size: 1.2rem; color: #94a3b8; margin-bottom: 2rem;">India's leading AI-powered incubation platform connecting innovators, mentors, and investors</p>
+                        <button class="btn-primary" onclick="showLoginModal()">Get Started →</button>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="glass-card"><i class="fas fa-lightbulb" style="font-size: 2rem;"></i><h2 style="margin: 1rem 0;">${ideas.length}</h2><p>Ideas Submitted</p></div>
+                        <div class="glass-card"><i class="fas fa-check-circle" style="font-size: 2rem;"></i><h2>${ideas.filter(i => i.status === 'approved').length}</h2><p>Approved Ideas</p></div>
+                        <div class="glass-card"><i class="fas fa-user-tie" style="font-size: 2rem;"></i><h2>${mentors.length}</h2><p>Expert Mentors</p></div>
+                        <div class="glass-card"><i class="fas fa-chart-line" style="font-size: 2rem;"></i><h2>${Math.floor(ideas.reduce((a,b) => a + b.score, 0) / ideas.length) || 85}%</h2><p>Avg Innovation Score</p></div>
+                    </div>
+                    
+                    <h2 style="text-align: center; margin: 2rem 0 1rem;">How It Works</h2>
+                    <div class="stats-grid">
+                        <div class="glass-card"><div style="font-size: 2rem; font-weight: bold;">1</div><h3>Submit Idea</h3><p>Share your startup concept with AI evaluation</p></div>
+                        <div class="glass-card"><div style="font-size: 2rem; font-weight: bold;">2</div><h3>AI Scoring</h3><p>Get instant innovation score & feedback</p></div>
+                        <div class="glass-card"><div style="font-size: 2rem; font-weight: bold;">3</div><h3>Mentor Match</h3><p>Connect with domain experts</p></div>
+                        <div class="glass-card"><div style="font-size: 2rem; font-weight: bold;">4</div><h3>Launch & Grow</h3><p>Get funding & scale your startup</p></div>
+                    </div>
+                </div>
+            `;
+        }
+        else if (page === 'dashboard' && currentUser) {
+            const userIdeas = ideas.filter(i => i.userId === currentUser.id);
+            const userRegistrations = eventRegistrations.filter(r => r.userId === currentUser.id);
+            const userRequests = mentorRequests.filter(r => r.userId === currentUser.id);
+            
+            main.innerHTML = `
+                <div class="fade-in">
+                    <h1>Welcome back, ${currentUser.name}! 👋</h1>
+                    <div class="stats-grid">
+                        <div class="glass-card"><i class="fas fa-lightbulb"></i><h2>${userIdeas.length}</h2><p>Your Ideas</p></div>
+                        <div class="glass-card"><i class="fas fa-calendar-check"></i><h2>${userRegistrations.length}</h2><p>Events Registered</p></div>
+                        <div class="glass-card"><i class="fas fa-handshake"></i><h2>${userRequests.length}</h2><p>Mentor Requests</p></div>
+                        <div class="glass-card"><i class="fas fa-chart-line"></i><h2>${userIdeas.length ? Math.floor(userIdeas.reduce((a,b) => a + b.score, 0) / userIdeas.length) : 0}%</h2><p>Avg Score</p></div>
+                    </div>
+                    
+                    <div class="glass-card">
+                        <h2>📋 Your Startup Ideas</h2>
+                        <div style="overflow-x: auto;">
+                            <table style="width:100%; margin-top: 1rem;">
+                                <thead><tr style="border-bottom: 1px solid rgba(139,92,246,0.3);"><th style="padding: 0.8rem;">Title</th><th>Domain</th><th>Score</th><th>Status</th><th>Stage</th> </tr></thead>
+                                <tbody>
+                                    ${userIdeas.map(idea => `
+                                        <tr style="border-bottom: 1px solid rgba(139,92,246,0.2);">
+                                            <td style="padding: 0.8rem;">${idea.title}</td>
+                                            <td><span class="status-badge" style="background:rgba(139,92,246,0.3);">${idea.domain}</span></td>
+                                            <td><span style="color:#a855f7;font-weight:bold;">${idea.score}%</span></td>
+                                            <td><span class="status-badge status-${idea.status}">${idea.status}</span></td>
+                                            <td>${idea.stage}</td>
+                                        </tr>
+                                    `).join('')}
+                                    ${userIdeas.length === 0 ? '<tr><td colspan="5" style="padding: 2rem; text-align: center;">No ideas yet. <button class="btn-primary" onclick="showPage(\'submitIdea\')">Submit Your First Idea</button></td></tr>' : ''}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        else if (page === 'submitIdea') {
+            main.innerHTML = `
+                <div style="max-width: 600px; margin: 0 auto;">
+                    <div class="glass-card">
+                        <h2 style="margin-bottom: 1rem;">🚀 Submit Your Startup Idea</h2>
+                        <form onsubmit="event.preventDefault(); submitIdea()">
+                            <div class="form-group"><label>Startup Name</label><input type="text" id="ideaTitle" placeholder="e.g., NeuralLoom AI" required></div>
+                            <div class="form-group"><label>Problem Statement</label><textarea id="ideaProblem" rows="3" placeholder="What problem does your startup solve?" required></textarea></div>
+                            <div class="form-group"><label>Your Solution</label><textarea id="ideaSolution" rows="3" placeholder="How does your solution work?" required></textarea></div>
+                            <div class="form-group"><label>Domain</label><select id="ideaDomain"><option>AI</option><option>Health</option><option>Edu</option><option>Fintech</option><option>SaaS</option><option>CleanTech</option></select></div>
+                            <button type="submit" class="btn-primary" style="width:100%">🔬 Analyze with AI →</button>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+        else if (page === 'mentors') {
+            main.innerHTML = `
+                <div class="fade-in">
+                    <h1>🌟 Expert Mentors</h1>
+                    <p style="color: #94a3b8;">Learn from industry leaders who've built successful companies</p>
+                    <div class="mentor-grid">
+                        ${mentors.map(mentor => `
+                            <div class="glass-card">
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #8b5cf6, #ec4899); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem;">${mentor.image}</div>
+                                    <div>
+                                        <h3>${mentor.name}</h3>
+                                        <p style="color: #a855f7; font-size: 0.85rem;">${mentor.title}</p>
+                                        <div class="mentor-detail"><i class="fas fa-map-marker-alt mentor-icon"></i> ${mentor.location}</div>
+                                    </div>
+                                </div>
+                                <div class="mentor-detail"><i class="fas fa-graduation-cap mentor-icon"></i> ${mentor.degree.substring(0, 60)}${mentor.degree.length > 60 ? '...' : ''}</div>
+                                <div class="mentor-detail"><i class="fas fa-briefcase mentor-icon"></i> <strong>Expertise:</strong> ${mentor.expertise}</div>
+                                <div class="mentor-detail"><i class="fas fa-building mentor-icon"></i> <strong>Current:</strong> ${mentor.currentRole} at ${mentor.company}</div>
+                                <div class="mentor-detail"><i class="fas fa-clock mentor-icon"></i> <strong>Experience:</strong> ${mentor.experience}</div>
+                                <div style="margin: 0.5rem 0;">
+                                    ${mentor.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                                </div>
+                                <p style="margin: 1rem 0; color: #94a3b8; font-size: 0.85rem; line-height: 1.4;">${mentor.bio.substring(0, 120)}...</p>
+                                <div style="margin: 1rem 0; display: flex; gap: 1rem; flex-wrap: wrap;">
+                                    <span><i class="fas fa-star" style="color: #fbbf24;"></i> ${mentor.rating} (${mentor.sessions} sessions)</span>
+                                    <span><i class="fas fa-clock"></i> ${mentor.availability}</span>
+                                    <span><i class="fas fa-language"></i> ${mentor.languages.join(', ')}</span>
+                                </div>
+                                <div style="margin: 0.5rem 0;">
+                                    <strong>Achievements:</strong>
+                                    ${mentor.achievements.map(ach => `<span class="skill-tag">🏆 ${ach}</span>`).join('')}
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                                    <span class="host-badge"><i class="fas fa-dollar-sign"></i> ${mentor.hourlyRate}</span>
+                                    <button class="btn-secondary" onclick="showMentorRequestForm(${JSON.stringify(mentor).replace(/"/g, '&quot;')})"><i class="fas fa-handshake"></i> Request Mentorship</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        else if (page === 'events') {
+            main.innerHTML = `
+                <div class="fade-in">
+                    <h1>📅 Upcoming Events</h1>
+                    <p style="color: #94a3b8;">Network, learn, and grow with the startup community</p>
+                    <div class="event-grid">
+                        ${events.map(event => `
+                            <div class="glass-card">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                    <div><h3>${event.title}</h3><p style="color: #a855f7; font-size: 0.9rem;">${event.image} ${event.domain}</p></div>
+                                    <span class="host-badge">${event.host.split('&')[0]}</span>
+                                </div>
+                                <div class="event-detail"><i class="fas fa-calendar-alt event-icon"></i> ${event.date} | ${event.time}</div>
+                                <div class="event-detail"><i class="fas fa-map-marker-alt event-icon"></i> ${event.venue}</div>
+                                <div class="event-detail"><i class="fas fa-building event-icon"></i> Host: ${event.host}</div>
+                                <div class="event-detail"><i class="fas fa-tag event-icon"></i> Domain: ${event.domain}</div>
+                                <p style="margin: 1rem 0; color: #94a3b8;">${event.description}</p>
+                                <div class="progress-bar"><div class="progress-fill" style="width: ${(event.registered/event.max)*100}%"></div></div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                                    <div><i class="fas fa-users"></i> ${event.registered}/${event.max} registered</div>
+                                    <button class="btn-primary" onclick="showEventRegistrationForm(${JSON.stringify(event).replace(/"/g, '&quot;')})">Register Now →</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        else if (page === 'startups') {
+            main.innerHTML = `
+                <div class="fade-in">
+                    <h1>🚀 Featured Startups</h1>
+                    <p style="color: #94a3b8;">Discover innovative startups from our community</p>
+                    <div class="startup-grid">
+                        ${startups.map(startup => `
+                            <div class="glass-card">
+                                <div style="display: flex; justify-content: space-between; align-items: start;">
+                                    <div><h3>${startup.name}</h3><p style="color: #a855f7;">${startup.domain}</p></div>
+                                    <span class="status-badge status-approved">Score: ${startup.score}%</span>
+                                </div>
+                                <p style="margin: 1rem 0;">${startup.description}</p>
+                                <div class="event-detail"><i class="fas fa-user"></i> Founder: ${startup.founder}</div>
+                                <div class="event-detail"><i class="fas fa-chart-line"></i> Stage: ${startup.stage}</div>
+                                <div class="event-detail"><i class="fas fa-dollar-sign"></i> Funding: ${startup.funding}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        else if (page === 'leaderboard') {
+            const sortedStartups = [...startups].sort((a,b) => b.score - a.score);
+            main.innerHTML = `
+                <div class="fade-in">
+                    <h1>🏆 Innovation Leaderboard</h1>
+                    <p style="color: #94a3b8;">Top performing startups by innovation score</p>
+                    <div class="glass-card">
+                        <div style="overflow-x: auto;">
+                            <table style="width:100%">
+                                <thead><tr style="border-bottom: 2px solid #8b5cf6;"><th style="padding: 1rem;">Rank</th><th>Startup</th><th>Founder</th><th>Domain</th><th>Stage</th><th>Score</th><th>Funding</th></tr></thead>
+                                <tbody>
+                                    ${sortedStartups.map((s, i) => `
+                                        <tr style="border-bottom: 1px solid rgba(139,92,246,0.2);">
+                                            <td style="padding: 1rem;">${i === 0 ? '🏆' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i+1}`}</td>
+                                            <td><strong>${s.name}</strong></td>
+                                            <td>${s.founder}</td>
+                                            <td>${s.domain}</td>
+                                            <td>${s.stage}</td>
+                                            <td><span style="color:#a855f7; font-weight:bold;">${s.score}%</span></td>
+                                            <td>${s.funding}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        else if (page === 'resources') {
+            main.innerHTML = `
+                <div class="fade-in">
+                    <h1>📚 Resource Library</h1>
+                    <p style="color: #94a3b8;">Free templates, guides, and tools for your startup journey</p>
+                    <div class="stats-grid">
+                        ${resources.map(resource => `
+                            <div class="glass-card">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                    <div style="font-size: 2.5rem;">${resource.icon}</div>
+                                    <span class="host-badge">${resource.type}</span>
+                                </div>
+                                <h3>${resource.title}</h3>
+                                <p style="color: #94a3b8; margin: 0.5rem 0;">${resource.description}</p>
+                                <div class="event-detail"><i class="fas fa-download"></i> ${resource.downloads}+ downloads</div>
+                                <div class="event-detail"><i class="fas fa-tag"></i> ${resource.category}</div>
+                                <button class="btn-primary" style="width:100%; margin-top: 1rem;" onclick="downloadResource(${JSON.stringify(resource).replace(/"/g, '&quot;')})"><i class="fas fa-download"></i> Download Now</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        else if (!currentUser && (page === 'dashboard' || page === 'submitIdea')) {
+            showToast('Please login to access this page', 'error');
+            showLoginModal();
+        }
+    }
+
+    createStars();
+    updateAuthUI();
+    showPage('home');
+</script>
+</body>
+</html>
